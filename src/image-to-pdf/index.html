@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Documents must not leave the device: the browser blocks every data connection, even to our own server. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7ba0b" />
+    <meta name="description" content="Zamienia zdjęcia dokumentów w czysty PDF. Działa w całości na Twoim urządzeniu." />
+    <title>Skaner do PDF | taczhed tools</title>
+    <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="tool-bar">
+      <div class="wrap"><a href="../">Wszystkie narzędzia</a></div>
+    </header>
+
+    <main class="wrap">
+      <div class="title">
+        <h1>Skaner do PDF</h1>
+        <button type="button" class="button quiet" id="new-document" hidden>Nowy dokument</button>
+      </div>
+      <p class="intro" id="intro">
+        Zrób zdjęcie dokumentu. Zostanie przycięte, wyprostowane i oczyszczone z cieni, a na końcu dostaniesz jeden plik PDF.
+        Zdjęcia nie opuszczają Twojego urządzenia.
+      </p>
+
+      <ol class="pages" id="pages"></ol>
+
+      <div class="add">
+        <label class="button primary camera">
+          Zrób zdjęcie
+          <input type="file" accept="image/*" capture="environment" id="camera" />
+        </label>
+        <label class="button gallery">
+          Wybierz zdjęcia
+          <input type="file" accept="image/*" multiple id="gallery" />
+        </label>
+      </div>
+
+      <p class="status" id="status" role="status"></p>
+    </main>
+
+    <footer class="export" id="export" hidden>
+      <div class="wrap">
+        <p id="summary"></p>
+        <button type="button" class="button primary" id="share" hidden>Udostępnij PDF</button>
+        <button type="button" class="button" id="download">Pobierz PDF</button>
+      </div>
+    </footer>
+
+    <dialog class="editor" id="editor" aria-labelledby="editor-title">
+      <header>
+        <button type="button" class="button quiet" id="editor-cancel">Anuluj</button>
+        <h2 id="editor-title"></h2>
+        <button type="button" class="button primary" id="editor-next"></button>
+      </header>
+      <div class="stage">
+        <div id="corners"></div>
+        <canvas id="preview" role="img" aria-label="Podgląd strony"></canvas>
+      </div>
+      <div class="controls" id="corner-controls">
+        <p id="corner-hint"></p>
+        <button type="button" class="button" id="full-frame">Zaznacz całe zdjęcie</button>
+      </div>
+      <div class="controls" id="look-controls">
+        <fieldset class="modes" id="modes">
+          <legend class="visually-hidden">Wygląd strony</legend>
+          <label><input type="radio" name="mode" value="color" /><span>Kolor</span></label>
+          <label><input type="radio" name="mode" value="gray" /><span>Szary</span></label>
+          <label><input type="radio" name="mode" value="bw" /><span>Czarno-biały</span></label>
+          <label><input type="radio" name="mode" value="original" /><span>Oryginał</span></label>
+        </fieldset>
+        <div class="row">
+          <button type="button" class="button" id="edit-corners">Popraw rogi</button>
+          <button type="button" class="button" id="rotate">Obróć</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="confirm" id="confirm" aria-labelledby="confirm-text">
+      <form method="dialog">
+        <p id="confirm-text"></p>
+        <div class="row">
+          <button class="button" value="cancel">Anuluj</button>
+          <button class="button danger" value="ok" id="confirm-ok"></button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

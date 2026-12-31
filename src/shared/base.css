@@ -8,6 +8,7 @@
   --ink: light-dark(#17181a, #f1f2f3);
   --ink-soft: light-dark(#565b61, #aeb4ba);
   --line: light-dark(#dcdfe2, #383c41);
+  --tray: light-dark(#e9ebed, #2b2e32);
   --gutter: 1.25rem;
 }
 
@@ -46,4 +47,76 @@ body {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Bar linking back to the home page, at the top of every tool. */
+.tool-bar {
+  padding-top: env(safe-area-inset-top);
+  background: var(--yellow);
+}
+
+.tool-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--on-yellow);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tool-bar a::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0 0.625rem 0 0.125rem;
+  border: solid currentColor;
+  border-width: 0 0 2.5px 2.5px;
+  rotate: 45deg;
+}
+
+.tool-bar a:focus-visible {
+  outline-color: var(--on-yellow);
+  outline-offset: -3px;
+}
+
+.button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button.primary {
+  border-color: transparent;
+  background: var(--yellow);
+  color: var(--on-yellow);
+}
+
+.button.quiet {
+  padding-inline: 0.5rem;
+  border-color: transparent;
+}
+
+.button.danger {
+  border-color: transparent;
+  background: #b3261e;
+  color: #fff;
 }
